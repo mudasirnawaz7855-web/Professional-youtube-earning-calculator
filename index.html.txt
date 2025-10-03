@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional YouTube Earnings Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF0000;
+            --primary-dark: #CC0000;
+            --secondary: #282828;
+            --accent: #FFD700;
+            --light: #FFFFFF;
+            --dark: #121212;
+            --gray: #AAAAAA;
+            --success: #4CAF50;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --card-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark), var(--secondary));
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .logo i {
+            font-size: 2.8rem;
+            color: var(--primary);
+            background: var(--light);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 1100px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--card-border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--accent);
+        }
+
+        h2 i {
+            background: var(--primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--gray);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--light);
+            font-size: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.2);
+        }
+
+        .range-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .range-container input {
+            flex: 1;
+        }
+
+        .range-value {
+            background: var(--primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 16px 25px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(255, 0, 0, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .result-display {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-display::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+        }
+
+        .result-label {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .earnings {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 15px 0;
+            background: linear-gradient(to right, var(--accent), var(--light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .breakdown {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .breakdown-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .breakdown-item:hover {
+            transform: translateY(-5px);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .breakdown-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 10px 0;
+            color: var(--accent);
+        }
+
+        .chart-container {
+            height: 250px;
+            margin-top: 25px;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 0 10px;
+        }
+
+        .chart-bar {
+            width: 60px;
+            background: linear-gradient(to top, var(--primary), var(--accent));
+            border-radius: 8px 8px 0 0;
+            transition: height 1s ease;
+            position: relative;
+            box-shadow: 0 -5px 15px rgba(255, 0, 0, 0.2);
+        }
+
+        .chart-label {
+            position: absolute;
+            bottom: -30px;
+            width: 100%;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .chart-value {
+            position: absolute;
+            top: -30px;
+            width: 100%;
+            text-align: center;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .stat-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 10px 0;
+            color: var(--accent);
+        }
+
+        .tips {
+            margin-top: 30px;
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .tip-item:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .tip-icon {
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .tip-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--accent);
+        }
+
+        .comparison {
+            margin-top: 30px;
+        }
+
+        .comparison-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .comparison-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .comparison-label {
+            width: 120px;
+            font-size: 0.9rem;
+        }
+
+        .comparison-bar {
+            height: 20px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .comparison-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            width: 0;
+            transition: width 1.5s ease;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .earnings {
+                font-size: 2.8rem;
+            }
+            
+            .breakdown {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fab fa-youtube"></i>
+            </div>
+            <h1>YouTube Earnings Calculator</h1>
+            <p>Professional tool to estimate your YouTube revenue potential and track growth metrics</p>
+        </header>
+
+        <div class="main-content">
+            <div class="card">
+                <h2><i class="fas fa-calculator"></i> Earnings Calculator</h2>
+                
+                <div class="input-group">
+                    <label for="views"><i class="fas fa-eye"></i> Monthly Views</label>
+                    <input type="number" id="views" placeholder="Enter total monthly views" min="0" value="50000">
+                </div>
+                
+                <div class="input-group">
+                    <label for="cpm"><i class="fas fa-dollar-sign"></i> Estimated CPM</label>
+                    <select id="cpm">
+                        <option value="1">Low ($1 - Gaming, Vlogs)</option>
+                        <option value="2" selected>Average ($2 - Entertainment, How-to)</option>
+                        <option value="5">High ($5 - Finance, Tech Reviews)</option>
+                        <option value="10">Very High ($10 - Business, Investing)</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="subscribers"><i class="fas fa-users"></i> Subscribers</label>
+                    <input type="number" id="subscribers" placeholder="Enter subscriber count" min="0" value="10000">
+                </div>
+                
+                <div class="input-group">
+                    <label for="engagement"><i class="fas fa-chart-line"></i> Engagement Rate (%)</label>
+                    <div class="range-container">
+                        <input type="range" id="engagement" min="0" max="20" value="5" step="0.1">
+                        <div class="range-value" id="engagement-value">5%</div>
+                    </div>
+                </div>
+                
+                <button class="btn pulse" id="calculate-btn">
+                    <i class="fas fa-chart-line"></i> Calculate Earnings
+                </button>
+                
+                <div class="result-display">
+                    <div class="result-label">Estimated Monthly Earnings</div>
+                    <div class="earnings" id="earnings">$100.00</div>
+                    <div class="result-label">Based on your channel metrics</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-chart-bar"></i> Earnings Analytics</h2>
+                
+                <div class="breakdown">
+                    <div class="breakdown-item">
+                        <p><i class="fas fa-calendar-day"></i> Daily</p>
+                        <div class="breakdown-value" id="daily">$3.33</div>
+                    </div>
+                    <div class="breakdown-item">
+                        <p><i class="fas fa-calendar-week"></i> Weekly</p>
+                        <div class="breakdown-value" id="weekly">$25.00</div>
+                    </div>
+                    <div class="breakdown-item">
+                        <p><i class="fas fa-calendar-alt"></i> Monthly</p>
+                        <div class="breakdown-value" id="monthly">$100.00</div>
+                    </div>
+                    <div class="breakdown-item">
+                        <p><i class="fas fa-calendar-year"></i> Yearly</p>
+                        <div class="breakdown-value" id="yearly">$1,200.00</div>
+                    </div>
+                </div>
+                
+                <div class="chart-container" id="chart">
+                    <!-- Chart bars will be generated by JavaScript -->
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <p>Views per $1</p>
+                        <div class="stat-value" id="views-per-dollar">500</div>
+                    </div>
+                    <div class="stat-item">
+                        <p>Subscriber Value</p>
+                        <div class="stat-value" id="sub-value">$0.01</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-lightbulb"></i> Growth Tips</h2>
+                <div class="tips">
+                    <div class="tip-item">
+                        <div class="tip-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="tip-content">
+                            <h3>Consistent Upload Schedule</h3>
+                            <p>Upload regularly to keep your audience engaged and improve YouTube's algorithm ranking</p>
+                        </div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="tip-content">
+                            <h3>Engage With Your Community</h3>
+                            <p>Respond to comments, create community posts, and build a loyal subscriber base</p>
+                        </div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="tip-content">
+                            <h3>Optimize for Search</h3>
+                            <p>Use relevant keywords in titles, descriptions, and tags to improve discoverability</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-trophy"></i> Channel Comparison</h2>
+                <div class="comparison">
+                    <div class="comparison-bars">
+                        <div class="comparison-item">
+                            <div class="comparison-label">Your Channel</div>
+                            <div class="comparison-bar">
+                                <div class="comparison-fill" id="your-channel" style="width: 45%"></div>
+                            </div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-label">Average Channel</div>
+                            <div class="comparison-bar">
+                                <div class="comparison-fill" id="avg-channel" style="width: 30%"></div>
+                            </div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-label">Top Creators</div>
+                            <div class="comparison-bar">
+                                <div class="comparison-fill" id="top-channel" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tips">
+                    <div class="tip-item">
+                        <div class="tip-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="tip-content">
+                            <h3>Monetization Strategies</h3>
+                            <p>Diversify income with sponsorships, merchandise, and affiliate marketing alongside ads</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Note: This is an estimation tool. Actual earnings may vary based on many factors including ad rates, viewer demographics, and content type.</p>
+            <p>Professional YouTube Earnings Calculator &copy; 2023</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const calculateBtn = document.getElementById('calculate-btn');
+            const viewsInput = document.getElementById('views');
+            const cpmSelect = document.getElementById('cpm');
+            const subscribersInput = document.getElementById('subscribers');
+            const engagementInput = document.getElementById('engagement');
+            const engagementValue = document.getElementById('engagement-value');
+            const earningsDisplay = document.getElementById('earnings');
+            const dailyDisplay = document.getElementById('daily');
+            const weeklyDisplay = document.getElementById('weekly');
+            const monthlyDisplay = document.getElementById('monthly');
+            const yearlyDisplay = document.getElementById('yearly');
+            const viewsPerDollar = document.getElementById('views-per-dollar');
+            const subValue = document.getElementById('sub-value');
+            const chartContainer = document.getElementById('chart');
+            
+            // Update engagement value display
+            engagementInput.addEventListener('input', function() {
+                engagementValue.textContent = `${this.value}%`;
+            });
+            
+            // Initial chart setup
+            updateChart([3.33, 25, 100, 1200]);
+            calculateEarnings();
+            
+            calculateBtn.addEventListener('click', function() {
+                calculateEarnings();
+            });
+            
+            function calculateEarnings() {
+                const views = parseInt(viewsInput.value) || 0;
+                const cpm = parseFloat(cpmSelect.value);
+                const subscribers = parseInt(subscribersInput.value) || 0;
+                const engagement = parseFloat(engagementInput.value) || 0;
+                
+                // Base earnings from views
+                let earnings = (views / 1000) * cpm;
+                
+                // Adjust based on subscribers and engagement
+                const subscriberBonus = subscribers > 10000 ? Math.min(subscribers / 100000, 0.5) : 0;
+                const engagementBonus = engagement > 3 ? (engagement - 3) / 100 : 0;
+                
+                earnings = earnings * (1 + subscriberBonus + engagementBonus);
+                
+                // Update displays
+                earningsDisplay.textContent = `$${earnings.toFixed(2)}`;
+                dailyDisplay.textContent = `$${(earnings / 30).toFixed(2)}`;
+                weeklyDisplay.textContent = `$${(earnings / 4).toFixed(2)}`;
+                monthlyDisplay.textContent = `$${earnings.toFixed(2)}`;
+                yearlyDisplay.textContent = `$${(earnings * 12).toFixed(2)}`;
+                
+                // Update stats
+                viewsPerDollar.textContent = Math.round(1000 / cpm);
+                subValue.textContent = `$${(earnings / Math.max(subscribers, 1) * 12).toFixed(2)}`;
+                
+                // Update chart
+                updateChart([
+                    earnings / 30,  // Daily
+                    earnings / 4,   // Weekly
+                    earnings,       // Monthly
+                    earnings * 12   // Yearly
+                ]);
+                
+                // Update comparison bars
+                updateComparison(earnings);
+            }
+            
+            function updateChart(values) {
+                // Clear previous chart
+                chartContainer.innerHTML = '';
+                
+                const maxValue = Math.max(...values);
+                const labels = ['Daily', 'Weekly', 'Monthly', 'Yearly'];
+                const colors = ['#ff6b6b', '#4ecdc4', '#ffcc00', '#45b7d1'];
+                
+                // Create bars
+                for (let i = 0; i < values.length; i++) {
+                    const barHeight = maxValue > 0 ? (values[i] / maxValue) * 200 : 0;
+                    
+                    const bar = document.createElement('div');
+                    bar.className = 'chart-bar';
+                    bar.style.height = `${barHeight}px`;
+                    
+                    const value = document.createElement('div');
+                    value.className = 'chart-value';
+                    value.textContent = `$${values[i].toFixed(2)}`;
+                    
+                    const label = document.createElement('div');
+                    label.className = 'chart-label';
+                    label.textContent = labels[i];
+                    
+                    bar.appendChild(value);
+                    bar.appendChild(label);
+                    chartContainer.appendChild(bar);
+                    
+                    // Animate the bar
+                    setTimeout(() => {
+                        bar.style.height = `${barHeight}px`;
+                    }, 100 * i);
+                }
+            }
+            
+            function updateComparison(earnings) {
+                // Calculate comparison percentages
+                const yourEfficiency = Math.min(earnings / 200 * 100, 100);
+                const avgEfficiency = Math.min(earnings / 300 * 100, 100);
+                const topEfficiency = Math.min(earnings / 50 * 100, 100);
+                
+                // Update comparison bars with animation
+                setTimeout(() => {
+                    document.getElementById('your-channel').style.width = `${yourEfficiency}%`;
+                }, 500);
+                
+                setTimeout(() => {
+                    document.getElementById('avg-channel').style.width = `${avgEfficiency}%`;
+                }, 800);
+                
+                setTimeout(() => {
+                    document.getElementById('top-channel').style.width = `${topEfficiency}%`;
+                }, 1100);
+            }
+        });
+    </script>
+</body>
+</html>
